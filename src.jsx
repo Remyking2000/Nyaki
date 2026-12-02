@@ -1,18 +1,21 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
+import { LacesPage, EventsPage, SupplyPage } from "./business-pages.jsx";
 
 const businesses = [
   {
     name: "Laces N Heels",
-    category: "Fashion & footwear",
+    path: "/laces-n-heels/",
+    category: "Fashion & travel",
     image: "fashion",
     alt: "Footwear styled for the fashion collection",
-    description: "For the love of a good pair.",
+    description: "Bags, shoes, layers and travel essentials.",
     detail: "Explore footwear from Laces N Heels, part of Nyika.",
   },
   {
     name: "Remy Events",
+    path: "/remy-events/",
     category: "Event logistics",
     image: "events",
     alt: "A table dressed for a celebration",
@@ -21,6 +24,7 @@ const businesses = [
   },
   {
     name: "Wholesale & Supply",
+    path: "/wholesale-supply/",
     category: "Everyday essentials",
     image: "supply",
     alt: "An arrangement of everyday commodities",
@@ -92,35 +96,59 @@ function Wordmark() {
     </span>
   );
 }
-function App() {
-  const [slide, setSlide] = useState(0),
-    [selected, setSelected] = useState(null);
-  const dialog = useRef(null);
-  useEffect(() => {
-    if (selected !== null) {
-      dialog.current.showModal();
-      document.body.classList.add("locked");
-    }
-    return () => document.body.classList.remove("locked");
-  }, [selected]);
+const pathname = window.location.pathname
+  .replace(/index\.html$/, "")
+  .replace(/\/?$/, "/");
+const current = businesses.find((b) => b.path === pathname);
+function Navigation({ label }) {
+  return (
+    <nav aria-label={label}>
+      {[{ name: "Home", path: "/" }, ...businesses].map((b) => (
+        <a
+          href={b.path}
+          key={b.path}
+          aria-current={pathname === b.path ? "page" : undefined}
+        >
+          {b.name}
+        </a>
+      ))}
+    </nav>
+  );
+}
+function Header() {
+  return (
+    <header id="home">
+      <div className="nav-inner">
+        <a href="/" aria-label="Nyika home">
+          <Wordmark />
+        </a>
+        <Navigation label="Main navigation" />
+      </div>
+    </header>
+  );
+}
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="wrap footer-inner">
+        <div>
+          <a href="/" aria-label="Nyika home">
+            <Wordmark />
+          </a>
+          <p>Fashion, event logistics and everyday supplies.</p>
+        </div>
+        <Navigation label="Footer navigation" />
+        <a href="#home">Back to top</a>
+      </div>
+    </footer>
+  );
+}
+function Home() {
+  const [slide, setSlide] = useState(0);
   const move = (amount) =>
     setSlide((i) => (i + amount + slides.length) % slides.length);
   return (
     <>
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <header id="home">
-        <div className="nav-inner">
-          <a aria-label="Nyika home" href="#home">
-            <Wordmark />
-          </a>
-          <a className="nav-cta" href="#businesses">
-            <Compass />
-            Explore Nyika
-          </a>
-        </div>
-      </header>
       <main id="main">
         <section className="hero">
           <div className="hero-copy">
@@ -181,12 +209,8 @@ function App() {
             <p>Three ventures, each with a character of its own.</p>
           </div>
           <div className="grid">
-            {businesses.map((b, i) => (
-              <button
-                className="card"
-                onClick={() => setSelected(i)}
-                key={b.name}
-              >
+            {businesses.map((b) => (
+              <a className="card" key={b.path} href={b.path}>
                 <div className="card-image">
                   <img
                     loading="lazy"
@@ -201,58 +225,43 @@ function App() {
                     <p>{b.description}</p>
                   </div>
                   <span className="plus" aria-hidden="true">
-                    +
+                    ›
                   </span>
                 </div>
-              </button>
+              </a>
             ))}
           </div>
         </section>
       </main>
-      <footer className="wrap">
-        <a href="#home" aria-label="Nyika home">
-          <Wordmark />
-        </a>
-        <a href="#home">Back to top</a>
-      </footer>
-      <dialog
-        aria-labelledby="business-title"
-        ref={dialog}
-        onClose={() => setSelected(null)}
-        onClick={(e) => {
-          if (e.target === dialog.current) dialog.current.close();
-        }}
-      >
-        {selected !== null && (
-          <article>
-            <div className="modal-image">
-              <img
-                src={"/images/" + businesses[selected].image + ".webp"}
-                alt={businesses[selected].alt}
-              />
-              <button
-                autoFocus
-                className="close"
-                aria-label="Close business details"
-                onClick={() => dialog.current.close()}
-              >
-                Ã—
-              </button>
-            </div>
-            <div className="modal-copy">
-              <div className="eyebrow">{businesses[selected].category}</div>
-              <h2 id="business-title">{businesses[selected].name}</h2>
-              <p>{businesses[selected].detail}</p>
-              <button
-                className="browse"
-                onClick={() => setSelected((selected + 1) % businesses.length)}
-              >
-                Next business <Chevron />
-              </button>
-            </div>
-          </article>
-        )}
-      </dialog>
+    </>
+  );
+}
+function App() {
+  const pages = {
+    "/laces-n-heels/": LacesPage,
+    "/remy-events/": EventsPage,
+    "/wholesale-supply/": SupplyPage,
+  };
+  const Page = pages[pathname];
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Header />
+      {Page ? (
+        <main id="main">
+          <Page business={current} />
+        </main>
+      ) : pathname === "/" ? (
+        <Home />
+      ) : (
+        <main id="main" className="wrap block">
+          <h1>Page not found</h1>
+          <a href="/">Return to Nyika</a>
+        </main>
+      )}
+      <Footer />
     </>
   );
 }
