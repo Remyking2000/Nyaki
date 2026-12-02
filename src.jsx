@@ -11,7 +11,6 @@ const businesses = [
     image: "fashion",
     alt: "Footwear styled for the fashion collection",
     description: "Bags, shoes, layers and travel essentials.",
-    detail: "Explore footwear from Laces N Heels, part of Nyika.",
   },
   {
     name: "Remy Events",
@@ -20,7 +19,6 @@ const businesses = [
     image: "events",
     alt: "A table dressed for a celebration",
     description: "The work behind the celebration.",
-    detail: "Remy Events handles the logistics behind events and celebrations.",
   },
   {
     name: "Wholesale & Supply",
@@ -29,7 +27,6 @@ const businesses = [
     image: "supply",
     alt: "An arrangement of everyday commodities",
     description: "Simple goods for everyday needs.",
-    detail: "Nyika wholesales and supplies everyday commodities.",
   },
 ];
 const slides = [
@@ -53,38 +50,6 @@ function Chevron({ back = false }) {
       style={{ transform: back ? "rotate(180deg)" : undefined }}
     >
       <path d="m9 5 7 7-7 7" />
-    </svg>
-  );
-}
-function Compass() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z" />
-    </svg>
-  );
-}
-function Sunrise() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="33"
-      height="21"
-      viewBox="0 0 34 22"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-    >
-      <path d="M3 17h28M8 21h18M10 16a7 7 0 0 1 14 0M17 2v3M5 7l3 2M29 7l-3 2" />
     </svg>
   );
 }
@@ -135,7 +100,6 @@ function Footer() {
           <a href="/" aria-label="Nyika home">
             <Wordmark />
           </a>
-          <p>Fashion, event logistics and everyday supplies.</p>
         </div>
         <Navigation label="Footer navigation" />
         <a href="#home">Back to top</a>
@@ -150,24 +114,20 @@ function Home() {
   return (
     <>
       <main id="main">
-        <section className="hero">
-          <div className="hero-copy">
-            <div className="eyebrow light">
-              <span className="dash" />
-              Welcome to Nyika
-            </div>
+        <section className="home-hero wrap">
+          <div className="home-intro">
             <h1>
               Style. Events.
               <br />
               <em>Everyday goods.</em>
             </h1>
-            <p>
-              Discover Laces N Heels, Remy Events and the everyday essentials we
-              supply.
-            </p>
-            <div className="hero-actions">
-              <a className="primary" href="#businesses">
-                Meet our businesses
+            <div className="home-summary">
+              <p>
+                Discover Laces N Heels, Remy Events and Nyika’s wholesale
+                supplies.
+              </p>
+              <a className="text-link" href="#businesses">
+                Explore our businesses
               </a>
             </div>
           </div>
@@ -177,13 +137,13 @@ function Home() {
             aria-label="Explore Nyika in pictures"
           >
             <img
+              fetchPriority={slide === 0 ? "high" : "auto"}
               key={slide}
               src={"/images/" + slides[slide].image + ".webp"}
               alt={slides[slide].alt}
             />
             <div className="gallery-bottom">
               <div aria-live="polite">
-                <small>Field notes</small>
                 <strong>{slides[slide].title}</strong>
               </div>
               <div className="arrows">
@@ -198,16 +158,7 @@ function Home() {
           </div>
         </section>
         <section className="businesses wrap" id="businesses">
-          <div className="eyebrow">
-            <Sunrise />
-            Our businesses
-          </div>
-          <div className="section-head">
-            <h2>
-              Explore our ventures<span>.</span>
-            </h2>
-            <p>Three ventures, each with a character of its own.</p>
-          </div>
+          <h2>Our businesses</h2>
           <div className="grid">
             {businesses.map((b) => (
               <a className="card" key={b.path} href={b.path}>
@@ -215,17 +166,17 @@ function Home() {
                   <img
                     loading="lazy"
                     src={"/images/" + b.image + ".webp"}
-                    alt={b.alt}
+                    alt=""
                   />
-                  <span>{b.category}</span>
                 </div>
                 <div className="card-body">
                   <div>
+                    <span className="eyebrow">{b.category}</span>
                     <h3>{b.name}</h3>
                     <p>{b.description}</p>
                   </div>
                   <span className="plus" aria-hidden="true">
-                    ›
+                    <Chevron />
                   </span>
                 </div>
               </a>
