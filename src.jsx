@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 import { LacesPage, EventsPage, SupplyPage } from "./business-pages.jsx";
@@ -129,9 +129,33 @@ function Footer() {
   );
 }
 function Home() {
-  const [slide, setSlide] = useState(0);
-  const move = (amount) =>
-    setSlide((i) => (i + amount + slides.length) % slides.length);
+  const [{ current: slide, previous }, setFrame] = useState({
+    current: 0,
+    previous: null,
+  });
+  const [playing, setPlaying] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  function move(amount) {
+    setFrame(({ current }) => ({
+      current: (current + amount + slides.length) % slides.length,
+      previous: current,
+    }));
+  }
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = (event) => setPlaying(!event.matches);
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => move(1), 6500);
+    return () => window.clearInterval(timer);
+  }, [playing]);
   return (
     <>
       <main id="main">
@@ -147,7 +171,7 @@ function Home() {
                 Discover Laces N Heels, Remy Events and Nyika’s wholesale
                 supplies.
               </p>
-              <a className="text-link" href="#businesses">
+              <a className="primary hero-button" href="#businesses">
                 Explore our businesses
               </a>
             </div>
@@ -157,22 +181,59 @@ function Home() {
             aria-roledescription="carousel"
             aria-label="Explore Nyika in pictures"
           >
-            <img
-              fetchPriority={slide === 0 ? "high" : "auto"}
-              key={slide}
-              src={"/images/" + slides[slide].image + ".webp"}
-              alt={slides[slide].alt}
-            />
+            {slides.map((frame, index) => (
+              <img
+                className={
+                  index === slide
+                    ? "is-current"
+                    : index === previous
+                      ? "is-previous"
+                      : undefined
+                }
+                fetchPriority={index === 0 ? "high" : "low"}
+                key={frame.image}
+                src={"/images/" + frame.image + ".webp"}
+                alt={frame.alt}
+                aria-hidden={index !== slide}
+              />
+            ))}
             <div className="gallery-bottom">
-              <div aria-live="polite">
+              <div aria-live={playing ? "off" : "polite"}>
                 <strong>{slides[slide].title}</strong>
               </div>
               <div className="arrows">
-                <button aria-label="Previous image" onClick={() => move(-1)}>
+                <button
+                  aria-label="Previous image"
+                  onFocus={() => setPlaying(false)}
+                  onClick={() => move(-1)}
+                >
                   <Chevron back />
                 </button>
-                <button aria-label="Next image" onClick={() => move(1)}>
+                <button
+                  aria-label="Next image"
+                  onFocus={() => setPlaying(false)}
+                  onClick={() => move(1)}
+                >
                   <Chevron />
+                </button>
+                <button
+                  type="button"
+                  aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+                  onClick={() => setPlaying((value) => !value)}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    {playing ? (
+                      <path d="M8 5h2.5v14H8zm5.5 0H16v14h-2.5z" />
+                    ) : (
+                      <path d="m9 5 11 7-11 7z" />
+                    )}
+                  </svg>
                 </button>
               </div>
             </div>

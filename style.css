@@ -231,12 +231,33 @@ nav a:hover {
   overflow: hidden;
 }
 .gallery img {
+  position: absolute;
+  inset: 0;
   height: 100%;
   object-fit: cover;
-  animation: fade 0.35s ease-out;
+  opacity: 0;
+}
+.gallery img.is-previous,
+.gallery img.is-current {
+  opacity: 1;
+}
+.gallery img.is-current {
+  z-index: 1;
+}
+.gallery:has(img.is-previous) img.is-current {
+  animation: hero-crossfade 900ms ease-in-out both;
+}
+@keyframes hero-crossfade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 .gallery::after {
   content: "";
+  z-index: 2;
   position: absolute;
   inset: 0;
   background:
@@ -252,7 +273,7 @@ nav a:hover {
 }
 .gallery-bottom {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   inset: auto clamp(14px, 3vw, 40px) clamp(14px, 2vw, 30px);
   display: flex;
   align-items: center;
@@ -437,6 +458,15 @@ nav a:hover {
   background: var(--accent);
   border-color: var(--accent);
 }
+.hero-button {
+  background: #ffd599;
+  border-color: #ffd599;
+  color: #302014;
+}
+.hero-button:hover {
+  background: #ffe8c4;
+  border-color: #ffe8c4;
+}
 .collection-layout,
 .worksheet {
   display: grid;
@@ -531,14 +561,6 @@ nav a:hover {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-}
-@keyframes fade {
-  from {
-    opacity: 0.65;
-  }
-  to {
-    opacity: 1;
-  }
 }
 @media (max-width: 750px) {
   .footer-inner {
