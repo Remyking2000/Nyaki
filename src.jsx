@@ -10,7 +10,9 @@ const businesses = [
     category: "Fashion & travel",
     image: "fashion",
     alt: "Footwear styled for the fashion collection",
-    description: "Bags, shoes, layers and travel essentials.",
+    description: "Handbags, footwear, ponchos and travel essentials.",
+    section: "collection",
+    action: "Browse the collection",
   },
   {
     name: "Remy Events",
@@ -18,7 +20,9 @@ const businesses = [
     category: "Event logistics",
     image: "events",
     alt: "A table dressed for a celebration",
-    description: "The work behind the celebration.",
+    description: "Event logistics for gatherings and celebrations.",
+    section: "brief",
+    action: "Plan an event",
   },
   {
     name: "Wholesale & Supply",
@@ -26,7 +30,9 @@ const businesses = [
     category: "Everyday essentials",
     image: "supply",
     alt: "An arrangement of everyday commodities",
-    description: "Simple goods for everyday needs.",
+    description: "Everyday commodities available through Nyika wholesale.",
+    section: "list",
+    action: "Build a supply list",
   },
 ];
 const slides = [
@@ -157,30 +163,39 @@ function Home() {
             </div>
           </div>
         </section>
-        <section className="businesses wrap" id="businesses">
-          <h2>Our businesses</h2>
-          <div className="grid">
-            {businesses.map((b) => (
-              <a className="card" key={b.path} href={b.path}>
-                <div className="card-image">
-                  <img
-                    loading="lazy"
-                    src={"/images/" + b.image + ".webp"}
-                    alt=""
-                  />
-                </div>
-                <div className="card-body">
-                  <div>
-                    <span className="eyebrow">{b.category}</span>
-                    <h3>{b.name}</h3>
-                    <p>{b.description}</p>
+        <section
+          className="businesses"
+          id="businesses"
+          aria-labelledby="businesses-title"
+        >
+          <div className="wrap">
+            <h2 id="businesses-title">Our businesses</h2>
+            <div className="business-grid">
+              {businesses.map((business) => (
+                <a
+                  className="business-card"
+                  key={business.path}
+                  href={business.path + "#" + business.section}
+                >
+                  <div className="card-image">
+                    <img
+                      loading="lazy"
+                      src={"/images/" + business.image + ".webp"}
+                      alt=""
+                    />
                   </div>
-                  <span className="plus" aria-hidden="true">
-                    <Chevron />
-                  </span>
-                </div>
-              </a>
-            ))}
+                  <div className="card-body">
+                    <span className="eyebrow">{business.category}</span>
+                    <h3>{business.name}</h3>
+                    <p>{business.description}</p>
+                    <span className="card-action">
+                      {business.action}
+                      <Chevron />
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
       </main>

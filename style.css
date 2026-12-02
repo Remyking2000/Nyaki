@@ -190,8 +190,7 @@ nav a:hover {
   display: flex;
   gap: 8px;
 }
-.arrows button,
-.plus {
+.arrows button {
   display: grid;
   place-items: center;
   width: 44px;
@@ -216,43 +215,71 @@ nav a:hover {
 .guide h2 {
   margin-bottom: 28px;
 }
-.grid {
+.businesses {
+  background: #f1e7d9;
   border-top: 1px solid var(--line);
+  margin-top: clamp(34px, 6vw, 90px);
 }
-.card {
+.business-grid {
   display: grid;
-  grid-template-columns: minmax(130px, 22%) 1fr;
-  gap: clamp(18px, 4.5vw, 72px);
-  align-items: center;
-  padding-block: 19px;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 32px);
+}
+.business-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-bottom: 2px solid #b36548;
 }
 .card-image {
   overflow: hidden;
-  aspect-ratio: 1.85;
+  aspect-ratio: 3 / 2;
+  background: var(--sand);
 }
 .card-image img {
   height: 100%;
   object-fit: cover;
   transition: transform 0.35s;
 }
-.card:hover img {
-  transform: scale(1.05);
+.business-card:hover img {
+  transform: scale(1.04);
 }
-.card:hover .plus {
-  background: var(--accent);
+.card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: clamp(17px, 2.25vw, 36px);
+}
+.card-body h3 {
+  margin-top: 9px;
+  font-size: clamp(2rem, 3vw, 3.4rem);
+}
+.card-body p {
+  margin: 12px 0 23px;
+  color: var(--muted);
+}
+.card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  margin-top: auto;
+  color: #7b3524;
+  border: 1px solid #ac6349;
+  font-weight: 650;
+}
+.business-card:hover .card-action,
+.business-card:focus-visible .card-action {
+  background: #84402b;
   color: white;
 }
-.card-body,
 .bag-caption {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-}
-.card-body p {
-  margin: 6px 0 0;
-  color: var(--muted);
 }
 .eyebrow {
   color: var(--accent);
@@ -261,13 +288,9 @@ nav a:hover {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.card h3,
 .block .eyebrow + h2,
 .guide .eyebrow + h2 {
   margin-top: 8px;
-}
-.plus {
-  flex: none;
 }
 .site-footer {
   background: #292820;
@@ -476,15 +499,9 @@ nav a:hover {
   .home-summary p {
     margin-bottom: 0.3rem;
   }
-  .card {
-    grid-template-columns: 24% 1fr;
-    gap: 12px;
-  }
-  .card h3 {
-    font-size: clamp(1.75rem, 6vw, 2.65rem);
-  }
-  .card-image {
-    aspect-ratio: 1;
+  .business-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
   }
   .page-photo {
     min-height: 0;
