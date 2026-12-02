@@ -63,7 +63,7 @@ function Wordmark() {
   return (
     <span className="wordmark">
       <img src="/images/nyika-mark.png" alt="" />
-      Nyika<span>.</span>
+      Nyika
     </span>
   );
 }

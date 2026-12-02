@@ -108,10 +108,6 @@ header {
   height: 39px;
   object-fit: contain;
 }
-.wordmark span {
-  color: var(--accent);
-  margin-left: -10px;
-}
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -135,9 +131,6 @@ nav a:hover {
   inset: 0 0 auto;
   border-color: transparent;
   color: white;
-}
-.home-header .wordmark span {
-  color: #ffd599;
 }
 .menu-toggle {
   display: inline-flex;
@@ -379,9 +372,6 @@ nav a:hover {
   background: #292820;
   color: var(--paper);
   padding-block: 44px;
-}
-.site-footer .wordmark span {
-  color: #eda97d;
 }
 .footer-inner {
   align-items: flex-start;
