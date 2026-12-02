@@ -314,6 +314,13 @@ nav a:hover {
   min-height: 330px;
   max-height: 520px;
 }
+.page-photo.laces-photo {
+  align-self: center;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
 .hero-actions,
 .action-row {
   margin-top: 26px;
@@ -343,10 +350,12 @@ nav a:hover {
 .bag-feature {
   background: var(--sand);
   align-self: start;
+  justify-self: center;
+  width: min(100%, 410px);
 }
 .bag-feature img {
-  height: clamp(270px, 32vw, 465px);
-  object-fit: contain;
+  height: auto;
+  aspect-ratio: 3 / 4;
 }
 .bag-caption {
   padding: 14px 20px;
@@ -480,6 +489,9 @@ nav a:hover {
   .page-photo {
     min-height: 0;
     height: clamp(225px, 53vw, 400px);
+  }
+  .bag-caption {
+    flex-wrap: wrap;
   }
   .two {
     grid-template-columns: 1fr;

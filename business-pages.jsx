@@ -4,6 +4,7 @@ function Intro({
   business,
   image = business.image,
   alt = business.alt,
+  photoClass = "",
   children,
   href,
   action,
@@ -23,7 +24,7 @@ function Intro({
         </div>
       </div>
       <img
-        className="page-photo"
+        className={`page-photo ${photoClass}`.trim()}
         src={"/images/" + image + ".webp"}
         alt={alt}
       />
@@ -53,8 +54,9 @@ export function LacesPage({ business }) {
     <>
       <Intro
         business={business}
-        image="laces-edit"
-        alt="Fashion imagery from the Laces N Heels storefront"
+        image="laces-editorial"
+        alt="Editorial still life of a black handbag and tan heels"
+        photoClass="laces-photo"
         href="#collection"
         action="Browse the collection"
       >
@@ -68,6 +70,9 @@ export function LacesPage({ business }) {
         <div className="collection-layout">
           <div className="bag-feature">
             <img
+              loading="lazy"
+              width="768"
+              height="1024"
               src={"/images/bag-" + colour.toLowerCase() + ".webp"}
               alt={colour + " tote from the Laces N Heels catalogue"}
             />
