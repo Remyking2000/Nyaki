@@ -71,12 +71,13 @@ const pathname = window.location.pathname
   .replace(/index\.html$/, "")
   .replace(/\/?$/, "/");
 const current = businesses.find((b) => b.path === pathname);
-function Navigation({ label }) {
+function Navigation({ label, onNavigate }) {
   return (
     <nav aria-label={label}>
       {[{ name: "Home", path: "/" }, ...businesses].map((b) => (
         <a
           href={b.path}
+          onClick={onNavigate}
           key={b.path}
           aria-current={pathname === b.path ? "page" : undefined}
         >
@@ -87,13 +88,27 @@ function Navigation({ label }) {
   );
 }
 function Header() {
+  const menu = React.useRef(null);
   return (
-    <header id="home">
+    <header id="home" className={pathname === "/" ? "home-header" : undefined}>
       <div className="nav-inner">
         <a href="/" aria-label="Nyika home">
           <Wordmark />
         </a>
-        <Navigation label="Main navigation" />
+        <button type="button" className="menu-toggle" popoverTarget="site-menu">
+          <span>Menu</span>
+          <span className="menu-icon" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+        </button>
+        <div id="site-menu" className="site-menu" popover="auto" ref={menu}>
+          <Navigation
+            label="Main navigation"
+            onNavigate={() => menu.current.hidePopover()}
+          />
+        </div>
       </div>
     </header>
   );
@@ -120,9 +135,9 @@ function Home() {
   return (
     <>
       <main id="main">
-        <section className="home-hero wrap">
-          <div className="home-intro">
-            <h1>
+        <section className="home-hero" aria-labelledby="home-title">
+          <div className="home-intro wrap">
+            <h1 id="home-title">
               Style. Events.
               <br />
               <em>Everyday goods.</em>
