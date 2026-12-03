@@ -57,12 +57,12 @@ export function LacesPage({ business }) {
         image="laces-editorial"
         alt="Editorial still life of a black handbag and tan heels"
         photoClass="laces-photo"
-        href="#collection"
-        action="Browse the collection"
+        href={shop}
+        action="Visit the online store"
       >
         Laces N Heels brings together handbags, shoes, travel pieces and
-        accessories in Kenya. Explore the collection before choosing a piece
-        with the shop.
+        accessories in Kenya. Visit lacesnheels.co.ke to browse the collection
+        and check what’s available.
       </Intro>
       <section className="wrap block" id="collection">
         <div className="eyebrow">Laces N Heels</div>
@@ -111,11 +111,11 @@ export function LacesPage({ business }) {
             order.
           </p>
           <div className="action-row">
-            <a className="primary" href="https://wa.me/254700709002">
-              Ask Laces N Heels
+            <a className="primary" href={shop}>
+              Visit the online store
             </a>
-            <a className="text-link" href={shop}>
-              Visit the storefront
+            <a className="text-link" href="https://wa.me/254700709002">
+              Ask Laces N Heels
             </a>
           </div>
         </div>

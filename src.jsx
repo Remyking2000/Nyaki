@@ -11,8 +11,7 @@ const businesses = [
     image: "fashion",
     alt: "Footwear styled for the fashion collection",
     description: "Handbags, footwear, ponchos and travel essentials.",
-    section: "collection",
-    action: "Browse the collection",
+    action: "Explore Laces N Heels",
   },
   {
     name: "Remy Events",
@@ -251,7 +250,10 @@ function Home() {
                 <a
                   className="business-card"
                   key={business.path}
-                  href={business.path + "#" + business.section}
+                  href={
+                    business.path +
+                    (business.section ? "#" + business.section : "")
+                  }
                 >
                   <div className="card-image">
                     <img
