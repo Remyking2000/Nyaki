@@ -55,11 +55,11 @@ directions.search = new URLSearchParams({
   api: "1",
   destination: `${storePin.latitude},${storePin.longitude}`,
 });
-const storeMap = new URL("https://www.openstreetmap.org/export/embed.html");
+const storeMap = new URL("https://www.google.com/maps");
 storeMap.search = new URLSearchParams({
-  bbox: "36.8171,-1.2880,36.8242,-1.2830",
-  layer: "mapnik",
-  marker: `${storePin.latitude},${storePin.longitude}`,
+  q: `${storePin.latitude},${storePin.longitude}`,
+  z: "17",
+  output: "embed",
 });
 
 function StoreLocation() {
@@ -71,8 +71,10 @@ function StoreLocation() {
     >
       <div className="store-location">
         <div className="store-location-details">
-          <div className="eyebrow">Laces N Heels</div>
-          <h2 id="location-title">Visit us in Nairobi</h2>
+          <div>
+            <div className="eyebrow">Laces N Heels</div>
+            <h2 id="location-title">Visit us in Nairobi</h2>
+          </div>
           <address>
             Muindi Mbingu St, Nairobi
             <br />
@@ -87,6 +89,7 @@ function StoreLocation() {
           title="Map of Laces N Heels on Muindi Mbingu Street, Nairobi"
           src={storeMap.href}
           loading="lazy"
+          allowFullScreen
         />
       </div>
     </section>
