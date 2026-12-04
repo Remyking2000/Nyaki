@@ -55,11 +55,11 @@ directions.search = new URLSearchParams({
   api: "1",
   destination: `${storePin.latitude},${storePin.longitude}`,
 });
-const storeMap = new URL("https://www.google.com/maps");
+const storeMap = new URL("https://www.openstreetmap.org/export/embed.html");
 storeMap.search = new URLSearchParams({
-  q: `${storePin.latitude},${storePin.longitude}`,
-  z: "17",
-  output: "embed",
+  bbox: "36.8186,-1.2871,36.8228,-1.2840",
+  layer: "mapnik",
+  marker: `${storePin.latitude},${storePin.longitude}`,
 });
 
 function StoreLocation() {
