@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { lazy, Suspense, useState } from "react";
+
+const StoreMap = lazy(() => import("./store-map.jsx"));
 
 function Intro({
   business,
@@ -55,13 +57,6 @@ directions.search = new URLSearchParams({
   api: "1",
   destination: `${storePin.latitude},${storePin.longitude}`,
 });
-const storeMap = new URL("https://www.openstreetmap.org/export/embed.html");
-storeMap.search = new URLSearchParams({
-  bbox: "36.8186,-1.2871,36.8228,-1.2840",
-  layer: "mapnik",
-  marker: `${storePin.latitude},${storePin.longitude}`,
-});
-
 function StoreLocation() {
   return (
     <section
@@ -84,13 +79,9 @@ function StoreLocation() {
             Get directions
           </a>
         </div>
-        <iframe
-          className="store-map"
-          title="Map of Laces N Heels on Muindi Mbingu Street, Nairobi"
-          src={storeMap.href}
-          loading="lazy"
-          allowFullScreen
-        />
+        <Suspense fallback={<div className="store-map" aria-busy="true" />}>
+          <StoreMap pin={storePin} />
+        </Suspense>
       </div>
     </section>
   );

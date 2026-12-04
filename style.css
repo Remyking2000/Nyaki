@@ -661,3 +661,43 @@ nav a:hover {
     height: clamp(370px, 65svh, 530px);
   }
 }
+.store-map.leaflet-container {
+  isolation: isolate;
+  background: #292a25;
+}
+.store-map.leaflet-container .leaflet-control-zoom a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+}
+.store-map .leaflet-control-attribution {
+  max-width: calc(100% - 10px);
+  white-space: normal;
+  line-height: 1.35;
+}
+.store-map-pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid #fff;
+  background: #b4422e;
+  border-radius: 50% 50% 50% 0;
+  rotate: -45deg;
+  transform-origin: 50% 50%;
+  box-shadow: 0 2px 9px #24160d99;
+}
+.store-map .store-map-label {
+  font:
+    650 14px/1.25 "DM Sans",
+    Arial,
+    sans-serif;
+  color: #282820;
+  border: 0;
+  padding: 8px 11px;
+}
+@media (max-width: 600px) {
+  .store-location-details .primary {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
