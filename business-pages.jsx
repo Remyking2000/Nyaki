@@ -48,6 +48,51 @@ const categories = [
   ["Shoes", "Pairs for everyday wear and dressing for an occasion.", "shoes"],
 ];
 const shop = "https://lacesnheels.co.ke";
+// Centre of the Nairobi Plus Code PR7C+Q7M.
+const storePin = { latitude: -1.2855375, longitude: 36.820671875 };
+const directions = new URL("https://www.google.com/maps/dir/");
+directions.search = new URLSearchParams({
+  api: "1",
+  destination: `${storePin.latitude},${storePin.longitude}`,
+});
+const storeMap = new URL("https://www.openstreetmap.org/export/embed.html");
+storeMap.search = new URLSearchParams({
+  bbox: "36.8171,-1.2880,36.8242,-1.2830",
+  layer: "mapnik",
+  marker: `${storePin.latitude},${storePin.longitude}`,
+});
+
+function StoreLocation() {
+  return (
+    <section
+      className="wrap block"
+      id="location"
+      aria-labelledby="location-title"
+    >
+      <div className="store-location">
+        <div className="store-location-details">
+          <div className="eyebrow">Laces N Heels</div>
+          <h2 id="location-title">Visit us in Nairobi</h2>
+          <address>
+            Muindi Mbingu St, Nairobi
+            <br />
+            PR7C+Q7M
+          </address>
+          <a className="primary" href={directions.href}>
+            Get directions
+          </a>
+        </div>
+        <iframe
+          className="store-map"
+          title="Map of Laces N Heels on Muindi Mbingu Street, Nairobi"
+          src={storeMap.href}
+          loading="lazy"
+        />
+      </div>
+    </section>
+  );
+}
+
 export function LacesPage({ business }) {
   const [colour, setColour] = useState("Black");
   return (
@@ -62,7 +107,11 @@ export function LacesPage({ business }) {
       >
         Laces N Heels brings together handbags, shoes, travel pieces and
         accessories in Kenya. Visit lacesnheels.co.ke to browse the collection
-        and check what’s available.
+        and check what’s available.{" "}
+        <a className="location-link" href="#location">
+          Find us in Nairobi
+        </a>
+        .
       </Intro>
       <section className="wrap block" id="collection">
         <div className="eyebrow">Laces N Heels</div>
@@ -120,6 +169,7 @@ export function LacesPage({ business }) {
           </div>
         </div>
       </section>
+      <StoreLocation />
     </>
   );
 }
