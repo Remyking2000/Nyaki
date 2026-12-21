@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
+import Editorial from "./editorial.jsx";
 import { LacesPage, EventsPage, SupplyPage } from "./business-pages.jsx";
 
 const businesses = [
@@ -89,7 +90,7 @@ function Navigation({ label, onNavigate }) {
 function Header() {
   const menu = React.useRef(null);
   return (
-    <header id="home" className={pathname === "/" ? "home-header" : undefined}>
+    <header className="site-header">
       <div className="nav-inner">
         <a href="/" aria-label="Nyika home">
           <Wordmark />
@@ -122,7 +123,7 @@ function Footer() {
           </a>
         </div>
         <Navigation label="Footer navigation" />
-        <a href="#home">Back to top</a>
+        <a href="#main">Back to top</a>
       </div>
     </footer>
   );
@@ -160,16 +161,15 @@ function Home() {
       <main id="main">
         <section className="home-hero" aria-labelledby="home-title">
           <div className="home-intro wrap">
+            <p className="eyebrow">Fashion, events &amp; supply</p>
             <h1 id="home-title">
-              Style. Events.
+              Style.
               <br />
-              <em>Everyday goods.</em>
+              Gather.
+              <br />
+              <em>And</em> live well.
             </h1>
             <div className="home-summary">
-              <p>
-                Discover Laces N Heels, Remy Events and Nyika’s wholesale
-                supplies.
-              </p>
               <a className="primary hero-button" href="#businesses">
                 Explore our businesses
               </a>
@@ -238,6 +238,22 @@ function Home() {
             </div>
           </div>
         </section>
+        <Editorial
+          id="nyika-intro"
+          title={
+            <>
+              Well dressed. <em>Well gathered.</em>
+            </>
+          }
+          left="/images/fashion.webp"
+          right="/images/events.webp"
+        >
+          <p>
+            Nyika brings together Laces N Heels, Remy Events and wholesale
+            supply. Find something to wear, get the details of a gathering in
+            order, or source everyday goods.
+          </p>
+        </Editorial>
         <section
           className="businesses"
           id="businesses"

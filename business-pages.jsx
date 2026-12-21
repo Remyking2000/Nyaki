@@ -1,4 +1,5 @@
 import React, { lazy, Suspense, useState } from "react";
+import Editorial from "./editorial.jsx";
 
 const StoreMap = lazy(() => import("./store-map.jsx"));
 
@@ -7,6 +8,9 @@ function Intro({
   image = business.image,
   alt = business.alt,
   photoClass = "",
+  headline = business.name,
+  eyebrow = business.category,
+  secondaryAction,
   children,
   href,
   action,
@@ -14,15 +18,14 @@ function Intro({
   return (
     <section className="hero page-hero">
       <div className="hero-copy">
-        <a className="eyebrow light" href="/#businesses">
-          Nyika / Our businesses
-        </a>
-        <h1>{business.name}</h1>
+        <p className="eyebrow">{eyebrow}</p>
+        <h1>{headline}</h1>
         <p>{children}</p>
         <div className="hero-actions">
           <a className="primary" href={href}>
             {action}
           </a>
+          {secondaryAction}
         </div>
       </div>
       <img
@@ -93,20 +96,48 @@ export function LacesPage({ business }) {
     <>
       <Intro
         business={business}
-        image="laces-editorial"
-        alt="Editorial still life of a black handbag and tan heels"
+        image="laces-boutique"
+        alt=""
+        eyebrow="Laces N Heels · Nairobi"
+        headline={
+          <>
+            Dressed
+            <br />
+            <em>for the</em>
+            <br />
+            occasion.
+          </>
+        }
+        secondaryAction={
+          <a className="hero-secondary" href="#location">
+            Find us in Nairobi
+          </a>
+        }
         photoClass="laces-photo"
         href={shop}
         action="Visit the online store"
       >
-        Laces N Heels brings together handbags, shoes, travel pieces and
-        accessories in Kenya. Visit lacesnheels.co.ke to browse the collection
-        and check what’s available.{" "}
-        <a className="location-link" href="#location">
-          Find us in Nairobi
-        </a>
-        .
+        Handbags, footwear and travel pieces for the places you’re going.
       </Intro>
+      <Editorial
+        id="laces-intro"
+        title={
+          <>
+            The pieces you <em>reach for.</em>
+          </>
+        }
+        left="/images/fashion.webp"
+        right="/images/laces-editorial.webp"
+      >
+        <p>
+          A bag for the everyday, a heel for the evening, or a case for the next
+          trip. Explore the Laces N Heels collection online or find us in
+          central Nairobi.
+        </p>
+        <a className="location-link" href="#collection">
+          Explore the collection
+        </a>
+      </Editorial>
       <section className="wrap block" id="collection">
         <div className="eyebrow">Laces N Heels</div>
         <h2>The collection</h2>
