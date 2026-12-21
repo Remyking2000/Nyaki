@@ -834,3 +834,8 @@ nav a:hover {
     font-size: 0.76rem;
   }
 }
+@media (max-width: 680px) {
+  .page-photo.laces-photo {
+    object-position: 8% 55%;
+  }
+}
